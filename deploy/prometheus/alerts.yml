@@ -1,0 +1,35 @@
+groups:
+  - name: carereturn
+    rules:
+      - alert: CareReturnCriticalDrift
+        expr: max(carereturn_drift_critical) == 1
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Critical data drift reported by the last drift summary."
+      - alert: CareReturnHighErrorRate
+        expr: |
+          sum by (color) (rate(carereturn_http_requests_total{endpoint=~"/predict.*",status=~"5.."}[5m]))
+            / sum by (color) (rate(carereturn_http_requests_total{endpoint=~"/predict.*"}[5m])) > 0.05
+        for: 2m
+        labels:
+          severity: critical
+        annotations:
+          summary: "More than 5% of prediction requests fail on {{ $labels.color }}."
+      - alert: CareReturnHighLatency
+        expr: |
+          histogram_quantile(0.95, sum by (color, le)
+            (rate(carereturn_http_request_duration_seconds_bucket{endpoint="/predict"}[5m]))) > 0.2
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "p95 /predict latency above 200 ms on {{ $labels.color }}."
+      - alert: CareReturnApiDown
+        expr: up{job="carereturn-api"} == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "API {{ $labels.color }} is not scrapable."

@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Classer une liste · CareReturn</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/atkinson-hyperlegible-next-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#contenu">Aller au contenu</a>
+
+  <header class="top">
+    <div class="wrap top-row">
+      <a class="brand" href="#liste">Care<span>Return</span></a>
+      <nav aria-label="Navigation principale">
+        <a href="#liste">Classer une liste</a>
+        <a href="#sejour">Un seul séjour</a>
+        <a href="#modele">Modèle et limites</a>
+      </nav>
+      <a class="status" id="status" href="#modele" data-state="wait">
+        <span id="status-text" role="status">Vérification du service</span>
+      </a>
+    </div>
+  </header>
+  <p class="notice"><span class="wrap">Aide à la décision, non validée cliniquement. Modèle construit sur des séjours américains de 1999 à 2008. L’équipe soignante décide.</span></p>
+
+  <noscript><p class="wrap">Cette page a besoin de JavaScript pour fonctionner.</p></noscript>
+
+  <main id="contenu" class="wrap" tabindex="-1">
+
+    <!-- Ranked list -->
+    <section id="view-liste" class="view" aria-labelledby="h-liste">
+      <div class="intro">
+        <h1 id="h-liste" tabindex="-1">Quels dossiers examiner en premier&nbsp;?</h1>
+        <p>Importez les séjours des patients diabétiques sortis. CareReturn les classe selon leur risque estimé de réadmission dans les 30&nbsp;jours.</p>
+      </div>
+
+      <div id="upload" class="upload">
+        <input type="file" id="file" class="sr" accept=".csv,text/csv" aria-describedby="file-help">
+        <label for="file" class="drop" id="drop">
+          <strong class="button" id="file-label">Choisir un fichier CSV</strong>
+          <span class="drop-hint">ou déposez-le ici</span>
+        </label>
+        <div class="upload-side">
+          <button type="button" class="link" id="batch-example">Charger l’exemple</button>
+          <a href="exemple.csv" download="carereturn_exemple.csv">Télécharger l’exemple CSV</a>
+          <p id="file-help">Une ligne par séjour. Ajoutez si besoin une colonne <code>dossier</code> pour retrouver vos patients&nbsp;: elle reste dans ce navigateur et n’est pas envoyée au service.</p>
+        </div>
+      </div>
+      <details class="columns">
+        <summary>Colonnes attendues</summary>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Colonnes attendues">
+          <table>
+            <thead><tr><th scope="col">Colonne</th><th scope="col">Signification</th><th scope="col">Valeurs acceptées</th></tr></thead>
+            <tbody id="columns-body"></tbody>
+          </table>
+        </div>
+      </details>
+
+      <p id="batch-progress" class="progress" role="status"></p>
+      <div id="batch-error" class="alert" role="alert" hidden></div>
+      <div id="batch-result" hidden></div>
+    </section>
+
+    <!-- Single stay -->
+    <section id="view-sejour" class="view" aria-labelledby="h-sejour" hidden>
+      <div class="intro intro-row">
+        <div>
+          <h1 id="h-sejour" tabindex="-1">Estimer le risque d’un séjour</h1>
+          <p id="form-origin">Une réponse par ligne. Si aucune ne correspond exactement au dossier, choisissez « Autre » pour préciser.</p>
+        </div>
+        <div class="intro-actions">
+          <button type="button" class="button quiet" id="form-example">Charger un exemple</button>
+          <button type="button" class="link" id="form-clear">Tout effacer</button>
+        </div>
+      </div>
+      <div class="split">
+        <form id="form" novalidate>
+          <div id="form-error" class="alert" role="alert" tabindex="-1" hidden></div>
+          <div id="form-sections"></div>
+          <div class="submit">
+            <button type="submit" class="button" id="form-submit">Calculer le risque</button>
+            <span id="form-left"></span>
+          </div>
+        </form>
+        <aside id="result" class="result" aria-label="Résultat" tabindex="-1"></aside>
+        <p id="announce" class="sr" role="status"></p>
+      </div>
+    </section>
+
+    <!-- Model -->
+    <section id="view-modele" class="view" aria-labelledby="h-modele" hidden>
+      <div class="intro">
+        <h1 id="h-modele" tabindex="-1">Modèle et limites</h1>
+        <p>Ce que le score peut apporter, et ce qu’il ne peut pas.</p>
+      </div>
+      <div class="model">
+        <section aria-labelledby="h-service">
+          <h2 id="h-service">État du service</h2>
+          <dl class="facts" id="service-facts"></dl>
+          <button type="button" class="button quiet" id="health-retry">Vérifier à nouveau</button>
+        </section>
+        <section aria-labelledby="h-perf">
+          <h2 id="h-perf">Performances mesurées</h2>
+          <p id="perf-version">Modèle version 3, évalué sur 19&nbsp;870 séjours de test. Les deux objectifs du projet ne sont pas atteints.</p>
+          <div class="table-scroll">
+            <table class="perf">
+              <thead><tr><th scope="col">Mesure</th><th scope="col">Objectif</th><th scope="col">Obtenu</th></tr></thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Réadmissions retrouvées parmi les 20&nbsp;% de séjours les mieux classés <small>recall@20%</small></th>
+                  <td>≥&nbsp;0,40</td><td><strong>0,389</strong><small>non atteint</small></td>
+                </tr>
+                <tr>
+                  <th scope="row">Capacité à distinguer les séjours suivis d’une réadmission <small>ROC-AUC&nbsp;; 0,5 équivaut au hasard</small></th>
+                  <td>≥&nbsp;0,70</td><td><strong>0,675</strong><small>non atteint</small></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+        <section class="limits" aria-labelledby="h-limits">
+          <h2 id="h-limits">À garder en tête</h2>
+          <ul>
+            <li><strong>Non signalé ne veut pas dire sans risque.</strong> Sur les données de test, 1&nbsp;386 des 2&nbsp;263 réadmissions concernaient des séjours non signalés.</li>
+            <li><strong>Signalé ne veut pas dire réadmission certaine.</strong> Sur 3&nbsp;958 séjours signalés, 877 ont été suivis d’une réadmission dans les 30&nbsp;jours.</li>
+            <li><strong>Les champs facultatifs comptent.</strong> Avec les 17&nbsp;champs obligatoires seuls, le modèle est plus faible et signale davantage&nbsp;: environ 25&nbsp;% des séjours en validation, au lieu de 20&nbsp;%.</li>
+            <li><strong>Les données sont anciennes et américaines.</strong> Rien ne démontre que ces résultats valent pour un hôpital actuel ou d’un autre pays.</li>
+            <li><strong>Décès et soins palliatifs sont hors périmètre.</strong> Ces sorties ont été exclues de l’entraînement et ne sont pas classées.</li>
+            <li><strong>Aucun bénéfice n’est démontré.</strong> Le projet n’a pas évalué si ce classement réduit réellement les réadmissions.</li>
+          </ul>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap foot">
+    Projet universitaire MLOps, groupe 1. Données&nbsp;: Diabetes 130-US Hospitals 1999–2008, UCI, CC&nbsp;BY&nbsp;4.0.
+  </footer>
+</body>
+</html>

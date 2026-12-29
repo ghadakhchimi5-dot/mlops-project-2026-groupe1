@@ -1,0 +1,73 @@
+# Blue/Green stack: two API colors behind nginx, plus Prometheus.
+# Operate it with deploy/switch.sh (see the usage at the top of that script).
+name: carereturn-bg
+
+x-api: &api
+  build:
+    context: ..
+    dockerfile: Dockerfile
+  healthcheck:
+    test:
+      - CMD
+      - python
+      - -c
+      - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3)"
+    interval: 5s
+    timeout: 5s
+    retries: 3
+    start_period: 30s
+  restart: unless-stopped
+
+x-env: &env
+  CARERETURN_ROOT: /app
+  MODEL_PATH: /app/models/model.joblib
+  MODEL_META_PATH: /app/models/model_meta.json
+  DRIFT_SUMMARY_PATH: /app/reports/drift_summary.json
+  MLFLOW_TRACKING_URI: ${MLFLOW_TRACKING_URI:-}
+
+services:
+  api-blue:
+    <<: *api
+    image: carereturn-api:${BLUE_TAG:-latest}
+    environment:
+      <<: *env
+      MODEL_SOURCE: ${BLUE_MODEL_SOURCE:-file}
+    volumes:
+      - ${BLUE_MODEL_DIR:-../models}:/app/models:ro
+      - ${REPORTS_DIR:-../reports}:/app/reports:ro
+
+  api-green:
+    <<: *api
+    image: carereturn-api:${GREEN_TAG:-latest}
+    environment:
+      <<: *env
+      MODEL_SOURCE: ${GREEN_MODEL_SOURCE:-file}
+    volumes:
+      - ${GREEN_MODEL_DIR:-../models}:/app/models:ro
+      - ${REPORTS_DIR:-../reports}:/app/reports:ro
+
+  proxy:
+    image: nginx:1.27-alpine
+    ports:
+      - "127.0.0.1:${PROXY_PORT:-8000}:80"
+    volumes:
+      - ./nginx:/etc/nginx/carereturn:ro
+      - ./state:/etc/nginx/state
+    # The active color lives in state/active.conf; first start defaults to blue.
+    command:
+      - sh
+      - -c
+      - >-
+        test -f /etc/nginx/state/active.conf ||
+        cp /etc/nginx/carereturn/blue.conf /etc/nginx/state/active.conf;
+        cp /etc/nginx/carereturn/proxy.conf /etc/nginx/conf.d/default.conf;
+        exec nginx -g 'daemon off;'
+    restart: unless-stopped
+
+  prometheus:
+    image: prom/prometheus:v3.5.0
+    ports:
+      - "127.0.0.1:${PROMETHEUS_PORT:-9090}:9090"
+    volumes:
+      - ./prometheus:/etc/prometheus:ro
+    restart: unless-stopped

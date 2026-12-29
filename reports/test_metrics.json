@@ -1,0 +1,70 @@
+{
+  "evaluated_at": "2026-12-28T18:51:18+00:00",
+  "model_name": "carereturn-readmission",
+  "model_version": "3",
+  "algorithm": "hist_gradient_boosting",
+  "mlflow_run_id": "af3fd96a88624743b2aff10449c898c0",
+  "threshold": 0.15641372015912006,
+  "budget_fraction": 0.2,
+  "n_test": 19870,
+  "metrics": {
+    "average_precision": 0.22398783943613848,
+    "roc_auc": 0.675223162382113,
+    "recall_at_k": 0.38930623066725584,
+    "precision_at_k": 0.22169099144438853,
+    "precision": 0.2215765538150581,
+    "recall": 0.38753866548828986,
+    "f1": 0.2819482398328243,
+    "brier": 0.0961739962176125,
+    "prevalence": 0.11389028686462004,
+    "threshold": 0.15641372015912006,
+    "confusion_matrix": {
+      "tn": 14526,
+      "fp": 3081,
+      "fn": 1386,
+      "tp": 877
+    }
+  },
+  "age_bands": {
+    "[20-30)": {
+      "n": 343,
+      "average_precision": 0.39307527400249637,
+      "recall_at_k": 0.4827586206896552
+    },
+    "[30-40)": {
+      "n": 767,
+      "average_precision": 0.2448096012376495,
+      "recall_at_k": 0.4588235294117647
+    },
+    "[40-50)": {
+      "n": 1940,
+      "average_precision": 0.2604988803224844,
+      "recall_at_k": 0.4846938775510204
+    },
+    "[50-60)": {
+      "n": 3424,
+      "average_precision": 0.20652557257225856,
+      "recall_at_k": 0.43729903536977494
+    },
+    "[60-70)": {
+      "n": 4237,
+      "average_precision": 0.22421013425778794,
+      "recall_at_k": 0.3834745762711864
+    },
+    "[70-80)": {
+      "n": 5025,
+      "average_precision": 0.22592279019725026,
+      "recall_at_k": 0.35467980295566504
+    },
+    "[80-90)": {
+      "n": 3438,
+      "average_precision": 0.21105029619208482,
+      "recall_at_k": 0.33405639913232105
+    },
+    "[90-100)": {
+      "n": 527,
+      "average_precision": 0.15962477613986967,
+      "recall_at_k": 0.2698412698412698
+    }
+  }
+}

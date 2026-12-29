@@ -1,0 +1,35 @@
+seed: 42
+
+split:
+  train: 0.6
+  val: 0.2
+  test: 0.2
+
+train:
+  budget_fraction: 0.20   # top-k fraction for recall@k (follow-up capacity)
+  calibration:          # fit on train only, folds grouped by patient
+    method: sigmoid
+    cv: 5
+  models:                # `grid` entries are searched on the validation split
+    dummy:
+      strategy: prior
+    logreg:
+      class_weight: balanced
+      max_iter: 2000
+      grid:
+        C: [0.03, 0.1, 1.0]
+    random_forest:
+      n_estimators: 300
+      class_weight: balanced_subsample
+      n_jobs: -1
+      grid:
+        max_depth: [12, 18]
+        min_samples_leaf: [10, 20, 50]
+    hist_gradient_boosting:
+      l2_regularization: 1.0
+      early_stopping: false   # the built-in holdout is not grouped by patient
+      grid:
+        max_iter: [300, 800]
+        learning_rate: [0.015, 0.03]
+        max_leaf_nodes: [7, 15]
+        min_samples_leaf: [100, 200]

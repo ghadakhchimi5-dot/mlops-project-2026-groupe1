@@ -1,0 +1,21 @@
+# prefect work-pool create carereturn-pool --type process
+# prefect deploy --all
+# prefect worker start --pool carereturn-pool
+name: carereturn
+prefect-version: 3.9.9
+
+deployments:
+  - name: weekly-training
+    description: Ingest to register; promotion only through the quality gates.
+    entrypoint: src/carereturn/orchestration/flow.py:training_flow
+    schedules:
+      - cron: "0 3 * * 1"   # Mondays 03:00
+        timezone: Africa/Tunis
+    work_pool:
+      name: carereturn-pool
+
+  - name: approved-retraining
+    description: Manual trigger; pauses until a person approves in the UI.
+    entrypoint: src/carereturn/orchestration/flow.py:retraining_flow
+    work_pool:
+      name: carereturn-pool

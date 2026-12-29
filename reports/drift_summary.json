@@ -1,0 +1,75 @@
+{
+  "generated_at": "2026-12-28T14:22:42+00:00",
+  "drift_share": 0.4117647058823529,
+  "critical": true,
+  "features": {
+    "time_in_hospital": {
+      "psi": 0.02931529889015191,
+      "drifted": false
+    },
+    "num_lab_procedures": {
+      "psi": 0.06866419725884043,
+      "drifted": true
+    },
+    "num_procedures": {
+      "psi": 0.10552153027512096,
+      "drifted": true
+    },
+    "num_medications": {
+      "psi": 0.025774938358243127,
+      "drifted": false
+    },
+    "number_outpatient": {
+      "psi": 1.2264737992780458e-07,
+      "drifted": false
+    },
+    "number_emergency": {
+      "psi": 0.005188848247755455,
+      "drifted": false
+    },
+    "number_inpatient": {
+      "psi": 0.004011279465203576,
+      "drifted": false
+    },
+    "number_diagnoses": {
+      "psi": 0.07970705605460222,
+      "drifted": true
+    },
+    "age": {
+      "psi": 1.8643991425481374,
+      "drifted": true
+    },
+    "admission_type_id": {
+      "psi": 1.7239300096282986,
+      "drifted": true
+    },
+    "admission_source_id": {
+      "psi": 0.7756288459436198,
+      "drifted": true
+    },
+    "discharge_disposition_id": {
+      "psi": 0.1333586309730686,
+      "drifted": true
+    },
+    "A1Cresult": {
+      "psi": 0.009545305672959215,
+      "drifted": false
+    },
+    "max_glu_serum": {
+      "psi": 0.023318839129960568,
+      "drifted": false
+    },
+    "insulin": {
+      "psi": 0.021493911642194174,
+      "drifted": false
+    },
+    "change": {
+      "psi": 0.007530681320390579,
+      "drifted": false
+    },
+    "diabetesMed": {
+      "psi": 0.0013530778507279372,
+      "drifted": false
+    }
+  }
+}

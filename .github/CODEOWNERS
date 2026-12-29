@@ -1,0 +1,44 @@
+# Owners by workstream — MLOps Groupe 1 (CareReturn)
+# Ghada KHCHIMI — data, validation, patient split, DVC
+/.dvc/ @ghadakhchimi5-dot
+/dvc.yaml @ghadakhchimi5-dot
+/dvc.lock @ghadakhchimi5-dot
+/params.yaml @ghadakhchimi5-dot
+/data/ @ghadakhchimi5-dot
+/src/carereturn/data/ @ghadakhchimi5-dot
+/tests/test_data_*.py @ghadakhchimi5-dot
+/reports/data_validation.json @ghadakhchimi5-dot
+/reports/split_summary.json @ghadakhchimi5-dot
+
+# Wissem ZAOUGA — features, models, metrics, MLflow, drift
+/src/carereturn/models/ @wiss333
+/src/carereturn/monitoring/ @wiss333
+/monitoring.yaml @wiss333
+/models/ @wiss333
+/tests/test_models_*.py @wiss333
+/tests/test_monitoring_drift.py @wiss333
+/reports/val_metrics.json @wiss333
+/reports/test_metrics.json @wiss333
+/reports/figures/ @wiss333
+/reports/drift_summary.json @wiss333
+/reports/drift_simulation.json @wiss333
+
+# Akrem ELOUER — API, packaging, CI/CML, Prefect, Blue/Green, observability
+/.github/ @Akrem-sys
+/Dockerfile @Akrem-sys
+/.dockerignore @Akrem-sys
+/docker-compose.yml @Akrem-sys
+/deploy/ @Akrem-sys
+/prefect.yaml @Akrem-sys
+/scripts/ @Akrem-sys
+/src/carereturn/api/ @Akrem-sys
+/src/carereturn/orchestration/ @Akrem-sys
+/tests/test_api.py @Akrem-sys
+/tests/test_flow_orchestration.py @Akrem-sys
+/tests/test_serving_*.py @Akrem-sys
+/tests/test_models_fixtures.py @Akrem-sys
+
+# Shared documents reviewed by the whole team
+/README.md @ghadakhchimi5-dot @wiss333 @Akrem-sys
+/docs/ @ghadakhchimi5-dot @wiss333 @Akrem-sys
+/presentation/ @ghadakhchimi5-dot @wiss333 @Akrem-sys

@@ -1,0 +1,747 @@
+{
+  "generated_at": "2026-12-28T14:22:42+00:00",
+  "note": "Simulated data drift (resampled validation rows), not a historical evolution. Input drift does not demonstrate concept drift.",
+  "settings": {
+    "seed": 42,
+    "simulation": {
+      "batch_size": 5000,
+      "age_threshold": 70,
+      "emergency_code": 1,
+      "batches": [
+        {
+          "name": "control"
+        },
+        {
+          "name": "shift_mild",
+          "age_share": 0.55,
+          "emergency_share": 0.6
+        },
+        {
+          "name": "shift_moderate",
+          "age_share": 0.7,
+          "emergency_share": 0.75
+        },
+        {
+          "name": "shift_strong",
+          "age_share": 0.85,
+          "emergency_share": 0.9
+        },
+        {
+          "name": "shift_extreme",
+          "age_share": 0.97,
+          "emergency_share": 0.98
+        }
+      ],
+      "summary_batch": "shift_extreme",
+      "calibration_replicates": 20
+    },
+    "detection": {
+      "features": [
+        "time_in_hospital",
+        "num_lab_procedures",
+        "num_procedures",
+        "num_medications",
+        "number_outpatient",
+        "number_emergency",
+        "number_inpatient",
+        "number_diagnoses",
+        "age",
+        "admission_type_id",
+        "admission_source_id",
+        "discharge_disposition_id",
+        "A1Cresult",
+        "max_glu_serum",
+        "insulin",
+        "change",
+        "diabetesMed"
+      ],
+      "psi_alert": 0.2,
+      "alpha": 0.05,
+      "min_effect": 0.1,
+      "critical_share": 0.3,
+      "rare_category_share": 0.01,
+      "numeric_bins": 10
+    }
+  },
+  "reference_rows": 59603,
+  "reference_shares": {
+    "age_share": 0.44626948307971076,
+    "emergency_share": 0.5313658708454272
+  },
+  "summary_batch": "shift_extreme",
+  "control_calibration": {
+    "replicates": 20,
+    "max_psi": 0.0068003958401616086,
+    "max_effect_size": 0.028708551582974022,
+    "false_alerts": 0
+  },
+  "batches": {
+    "control": {
+      "seed": 42,
+      "targets": {},
+      "observed": {
+        "age_share": 0.4562,
+        "emergency_share": 0.523
+      },
+      "drift_share": 0.0,
+      "critical": false,
+      "features": {
+        "time_in_hospital": {
+          "psi": 0.002721595190954254,
+          "test": "ks",
+          "effect_size": 0.007856836065298689,
+          "p_adjusted": 1.0,
+          "drifted": false
+        },
+        "num_lab_procedures": {
+          "psi": 0.0016060467469110622,
+          "test": "ks",
+          "effect_size": 0.0074048017717228964,
+          "p_adjusted": 1.0,
+          "drifted": false
+        },
+        "num_procedures": {
+          "psi": 0.0009404759575007954,
+          "test": "ks",
+          "effect_size": 0.005613066456386373,
+          "p_adjusted": 1.0,
+          "drifted": false
+        },
+        "num_medications": {
+          "psi": 0.0013925293347849847,
+          "test": "ks",
+          "effect_size": 0.007443229367649323,
+          "p_adjusted": 1.0,
+          "drifted": false
+        },
+        "number_outpatient": {
+          "psi": 0.0007788755162965344,
+          "test": "ks",
+          "effect_size": 0.01026946294649611,
+          "p_adjusted": 1.0,
+          "drifted": false
+        },
+        "number_emergency": {
+          "psi": 0.0005500979065670017,
+          "test": "ks",
+          "effect_size": 0.007291673237924345,
+          "p_adjusted": 1.0,
+          "drifted": false
+        },
+        "number_inpatient": {
+          "psi": 0.00010511106739421436,
+          "test": "ks",
+          "effect_size": 0.003882489136452949,
+          "p_adjusted": 1.0,
+          "drifted": false
+        },
+        "number_diagnoses": {
+          "psi": 0.0015623100492278602,
+          "test": "ks",
+          "effect_size": 0.010007835176081725,
+          "p_adjusted": 1.0,
+          "drifted": false
+        },
+        "age": {
+          "psi": 0.002850107423658086,
+          "test": "chi2",
+          "effect_size": 0.014888193547304683,
+          "p_adjusted": 1.0,
+          "drifted": false
+        },
+        "admission_type_id": {
+          "psi": 0.0033670407000060162,
+          "test": "chi2",
+          "effect_size": 0.01515748536147505,
+          "p_adjusted": 0.11399805978551228,
+          "drifted": false
+        },
+        "admission_source_id": {
+          "psi": 0.0019027989176349487,
+          "test": "chi2",
+          "effect_size": 0.012161538848715672,
+          "p_adjusted": 1.0,
+          "drifted": false
+        },
+        "discharge_disposition_id": {
+          "psi": 0.0006821758229246547,
+          "test": "chi2",
+          "effect_size": 0.008299783567941192,
+          "p_adjusted": 1.0,
+          "drifted": false
+        },
+        "A1Cresult": {
+          "psi": 0.0010054077424758823,
+          "test": "chi2",
+          "effect_size": 0.007502256597822259,
+          "p_adjusted": 1.0,
+          "drifted": false
+        },
+        "max_glu_serum": {
+          "psi": 4.1542915745639234e-05,
+          "test": "chi2",
+          "effect_size": 0.0007597100817073373,
+          "p_adjusted": 1.0,
+          "drifted": false
+        },
+        "insulin": {
+          "psi": 0.0013008805102359246,
+          "test": "chi2",
+          "effect_size": 0.01053059074207674,
+          "p_adjusted": 1.0,
+          "drifted": false
+        },
+        "change": {
+          "psi": 4.889053964085107e-05,
+          "test": "chi2",
+          "effect_size": 0.003486046004395754,
+          "p_adjusted": 1.0,
+          "drifted": false
+        },
+        "diabetesMed": {
+          "psi": 1.057610644763762e-05,
+          "test": "chi2",
+          "effect_size": 0.001364984983977316,
+          "p_adjusted": 1.0,
+          "drifted": false
+        }
+      }
+    },
+    "shift_mild": {
+      "seed": 43,
+      "targets": {
+        "age_share": 0.55,
+        "emergency_share": 0.6
+      },
+      "observed": {
+        "age_share": 0.5432,
+        "emergency_share": 0.6012
+      },
+      "drift_share": 0.0,
+      "critical": false,
+      "features": {
+        "time_in_hospital": {
+          "psi": 0.002046575516611403,
+          "test": "ks",
+          "effect_size": 0.011656836065298659,
+          "p_adjusted": 1.0,
+          "drifted": false
+        },
+        "num_lab_procedures": {
+          "psi": 0.006734693658962925,
+          "test": "ks",
+          "effect_size": 0.03534098283643439,
+          "p_adjusted": 0.0002699844673809188,
+          "drifted": false
+        },
+        "num_procedures": {
+          "psi": 0.003723317494571992,
+          "test": "ks",
+          "effect_size": 0.021283975638810237,
+          "p_adjusted": 0.30175801150990056,
+          "drifted": false
+        },
+        "num_medications": {
+          "psi": 0.004030463678074735,
+          "test": "ks",
+          "effect_size": 0.013058909786420325,
+          "p_adjusted": 1.0,
+          "drifted": false
+        },
+        "number_outpatient": {
+          "psi": 0.00032553846891025405,
+          "test": "ks",
+          "effect_size": 0.006669462946496174,
+          "p_adjusted": 1.0,
+          "drifted": false
+        },
+        "number_emergency": {
+          "psi": 0.001199749550935797,
+          "test": "ks",
+          "effect_size": 0.010691673237924415,
+          "p_adjusted": 1.0,
+          "drifted": false
+        },
+        "number_inpatient": {
+          "psi": 1.597213011479637e-05,
+          "test": "ks",
+          "effect_size": 0.003682489136452971,
+          "p_adjusted": 1.0,
+          "drifted": false
+        },
+        "number_diagnoses": {
+          "psi": 0.0026238767931625155,
+          "test": "ks",
+          "effect_size": 0.01683506870459539,
+          "p_adjusted": 1.0,
+          "drifted": false
+        },
+        "age": {
+          "psi": 0.03873886071420227,
+          "test": "chi2",
+          "effect_size": 0.09693051692028927,
+          "p_adjusted": 3.845294821926041e-33,
+          "drifted": false
+        },
+        "admission_type_id": {
+          "psi": 0.020591101910895006,
+          "test": "chi2",
+          "effect_size": 0.06983412915457277,
+          "p_adjusted": 2.419115464435278e-17,
+          "drifted": false
+        },
+        "admission_source_id": {
+          "psi": 0.014138272588865455,
+          "test": "chi2",
+          "effect_size": 0.05645367515057968,
+          "p_adjusted": 1.224558522761209e-10,
+          "drifted": false
+        },
+        "discharge_disposition_id": {
+          "psi": 0.007626763790376612,
+          "test": "chi2",
+          "effect_size": 0.035767246615103276,
+          "p_adjusted": 0.0002699844673809188,
+          "drifted": false
+        },
+        "A1Cresult": {
+          "psi": 0.00042937569786819093,
+          "test": "chi2",
+          "effect_size": 0.003893887891549111,
+          "p_adjusted": 1.0,
+          "drifted": false
+        },
+        "max_glu_serum": {
+          "psi": 0.0012423224374565225,
+          "test": "chi2",
+          "effect_size": 0.006380668758283987,
+          "p_adjusted": 1.0,
+          "drifted": false
+        },
+        "insulin": {
+          "psi": 0.003249349107905611,
+          "test": "chi2",
+          "effect_size": 0.02244808147240914,
+          "p_adjusted": 0.023681525017352725,
+          "drifted": false
+        },
+        "change": {
+          "psi": 0.0025013881837848894,
+          "test": "chi2",
+          "effect_size": 0.024886046004395784,
+          "p_adjusted": 0.008840459546435617,
+          "drifted": false
+        },
+        "diabetesMed": {
+          "psi": 1.542253324274201e-07,
+          "test": "chi2",
+          "effect_size": 0.0001649849839773232,
+          "p_adjusted": 1.0,
+          "drifted": false
+        }
+      }
+    },
+    "shift_moderate": {
+      "seed": 44,
+      "targets": {
+        "age_share": 0.7,
+        "emergency_share": 0.75
+      },
+      "observed": {
+        "age_share": 0.708,
+        "emergency_share": 0.739
+      },
+      "drift_share": 0.17647058823529413,
+      "critical": false,
+      "features": {
+        "time_in_hospital": {
+          "psi": 0.01091497415838578,
+          "test": "ks",
+          "effect_size": 0.03585683606529866,
+          "p_adjusted": 0.00013734885877746619,
+          "drifted": false
+        },
+        "num_lab_procedures": {
+          "psi": 0.015633638378134057,
+          "test": "ks",
+          "effect_size": 0.05054098283643438,
+          "p_adjusted": 1.2232580505883107e-09,
+          "drifted": false
+        },
+        "num_procedures": {
+          "psi": 0.015201480981048,
+          "test": "ks",
+          "effect_size": 0.0515869335436136,
+          "p_adjusted": 4.971839340053337e-10,
+          "drifted": false
+        },
+        "num_medications": {
+          "psi": 0.007033067164271508,
+          "test": "ks",
+          "effect_size": 0.02125890978642031,
+          "p_adjusted": 0.23909933547566475,
+          "drifted": false
+        },
+        "number_outpatient": {
+          "psi": 0.00015878035217106832,
+          "test": "ks",
+          "effect_size": 0.004669462946496172,
+          "p_adjusted": 1.0,
+          "drifted": false
+        },
+        "number_emergency": {
+          "psi": 2.2487771367236392e-05,
+          "test": "ks",
+          "effect_size": 0.0017569048537826593,
+          "p_adjusted": 1.0,
+          "drifted": false
+        },
+        "number_inpatient": {
+          "psi": 0.0010458529505500726,
+          "test": "ks",
+          "effect_size": 0.014074395584114718,
+          "p_adjusted": 1.0,
+          "drifted": false
+        },
+        "number_diagnoses": {
+          "psi": 0.02329694159800643,
+          "test": "ks",
+          "effect_size": 0.06443506870459537,
+          "p_adjusted": 5.571405586020915e-16,
+          "drifted": false
+        },
+        "age": {
+          "psi": 0.289631360543387,
+          "test": "chi2",
+          "effect_size": 0.2617305169202892,
+          "p_adjusted": 2.9680851353633286e-268,
+          "drifted": true
+        },
+        "admission_type_id": {
+          "psi": 0.19015615507817293,
+          "test": "chi2",
+          "effect_size": 0.20763412915457277,
+          "p_adjusted": 4.1246034952433215e-170,
+          "drifted": true
+        },
+        "admission_source_id": {
+          "psi": 0.12178885182041108,
+          "test": "chi2",
+          "effect_size": 0.1600831971545056,
+          "p_adjusted": 8.104930258485677e-105,
+          "drifted": true
+        },
+        "discharge_disposition_id": {
+          "psi": 0.029141236051796384,
+          "test": "chi2",
+          "effect_size": 0.0747672466151033,
+          "p_adjusted": 1.4118227571097777e-24,
+          "drifted": false
+        },
+        "A1Cresult": {
+          "psi": 0.0001943723460271497,
+          "test": "chi2",
+          "effect_size": 0.0037437746422159905,
+          "p_adjusted": 1.0,
+          "drifted": false
+        },
+        "max_glu_serum": {
+          "psi": 0.002131573058802891,
+          "test": "chi2",
+          "effect_size": 0.009392694998573883,
+          "p_adjusted": 0.23909933547566475,
+          "drifted": false
+        },
+        "insulin": {
+          "psi": 0.002501738278949675,
+          "test": "chi2",
+          "effect_size": 0.01793999630891062,
+          "p_adjusted": 0.08800197403595852,
+          "drifted": false
+        },
+        "change": {
+          "psi": 1.4307283628089187e-05,
+          "test": "chi2",
+          "effect_size": 0.0018860460043957639,
+          "p_adjusted": 1.0,
+          "drifted": false
+        },
+        "diabetesMed": {
+          "psi": 0.00026198652342012145,
+          "test": "chi2",
+          "effect_size": 0.006764984983977346,
+          "p_adjusted": 1.0,
+          "drifted": false
+        }
+      }
+    },
+    "shift_strong": {
+      "seed": 45,
+      "targets": {
+        "age_share": 0.85,
+        "emergency_share": 0.9
+      },
+      "observed": {
+        "age_share": 0.8496,
+        "emergency_share": 0.888
+      },
+      "drift_share": 0.29411764705882354,
+      "critical": false,
+      "features": {
+        "time_in_hospital": {
+          "psi": 0.024013718075705553,
+          "test": "ks",
+          "effect_size": 0.04885683606529867,
+          "p_adjusted": 4.702218278033764e-09,
+          "drifted": false
+        },
+        "num_lab_procedures": {
+          "psi": 0.04884587509014013,
+          "test": "ks",
+          "effect_size": 0.09808651242387123,
+          "p_adjusted": 5.265778753535971e-38,
+          "drifted": false
+        },
+        "num_procedures": {
+          "psi": 0.05203619528545844,
+          "test": "ks",
+          "effect_size": 0.10338693354361367,
+          "p_adjusted": 2.8613737893024383e-42,
+          "drifted": true
+        },
+        "num_medications": {
+          "psi": 0.013671579852093899,
+          "test": "ks",
+          "effect_size": 0.0431405835276748,
+          "p_adjusted": 4.7185206583993905e-07,
+          "drifted": false
+        },
+        "number_outpatient": {
+          "psi": 0.0003661239837919896,
+          "test": "ks",
+          "effect_size": 0.00706946294649613,
+          "p_adjusted": 1.0,
+          "drifted": false
+        },
+        "number_emergency": {
+          "psi": 0.0003820406673508693,
+          "test": "ks",
+          "effect_size": 0.00722300890894767,
+          "p_adjusted": 1.0,
+          "drifted": false
+        },
+        "number_inpatient": {
+          "psi": 0.004469065156503729,
+          "test": "ks",
+          "effect_size": 0.03167439558411478,
+          "p_adjusted": 0.0007470010180473603,
+          "drifted": false
+        },
+        "number_diagnoses": {
+          "psi": 0.041494242636165905,
+          "test": "ks",
+          "effect_size": 0.0891167894233511,
+          "p_adjusted": 2.7572568975527714e-31,
+          "drifted": false
+        },
+        "age": {
+          "psi": 0.7904838142533321,
+          "test": "chi2",
+          "effect_size": 0.40333051692028926,
+          "p_adjusted": 0.0,
+          "drifted": true
+        },
+        "admission_type_id": {
+          "psi": 0.7002991814195627,
+          "test": "chi2",
+          "effect_size": 0.3566341291545728,
+          "p_adjusted": 0.0,
+          "drifted": true
+        },
+        "admission_source_id": {
+          "psi": 0.4216239361742083,
+          "test": "chi2",
+          "effect_size": 0.2720831971545057,
+          "p_adjusted": 0.0,
+          "drifted": true
+        },
+        "discharge_disposition_id": {
+          "psi": 0.06712210637994756,
+          "test": "chi2",
+          "effect_size": 0.11176724661510325,
+          "p_adjusted": 1.2339745890798892e-59,
+          "drifted": true
+        },
+        "A1Cresult": {
+          "psi": 0.005517604460481368,
+          "test": "chi2",
+          "effect_size": 0.017041518044393713,
+          "p_adjusted": 0.0001178681076910907,
+          "drifted": false
+        },
+        "max_glu_serum": {
+          "psi": 0.015106830496206,
+          "test": "chi2",
+          "effect_size": 0.023592694998573877,
+          "p_adjusted": 9.000543487333088e-11,
+          "drifted": false
+        },
+        "insulin": {
+          "psi": 0.00900327137244419,
+          "test": "chi2",
+          "effect_size": 0.0346480814724091,
+          "p_adjusted": 1.9731021329095178e-07,
+          "drifted": false
+        },
+        "change": {
+          "psi": 0.0063834024114248576,
+          "test": "chi2",
+          "effect_size": 0.039686046004395736,
+          "p_adjusted": 4.7185206583993905e-07,
+          "drifted": false
+        },
+        "diabetesMed": {
+          "psi": 0.00043632336177920356,
+          "test": "chi2",
+          "effect_size": 0.008835015016022685,
+          "p_adjusted": 0.4763568904899523,
+          "drifted": false
+        }
+      }
+    },
+    "shift_extreme": {
+      "seed": 46,
+      "targets": {
+        "age_share": 0.97,
+        "emergency_share": 0.98
+      },
+      "observed": {
+        "age_share": 0.9662,
+        "emergency_share": 0.9808
+      },
+      "drift_share": 0.4117647058823529,
+      "critical": true,
+      "features": {
+        "time_in_hospital": {
+          "psi": 0.02931529889015191,
+          "test": "ks",
+          "effect_size": 0.06625683606529867,
+          "p_adjusted": 4.2656307183784673e-17,
+          "drifted": false
+        },
+        "num_lab_procedures": {
+          "psi": 0.06866419725884043,
+          "test": "ks",
+          "effect_size": 0.10994098283643439,
+          "p_adjusted": 5.644275161448559e-48,
+          "drifted": true
+        },
+        "num_procedures": {
+          "psi": 0.10552153027512096,
+          "test": "ks",
+          "effect_size": 0.13958693354361357,
+          "p_adjusted": 9.24602159526658e-78,
+          "drifted": true
+        },
+        "num_medications": {
+          "psi": 0.025774938358243127,
+          "test": "ks",
+          "effect_size": 0.05234759324195104,
+          "p_adjusted": 1.3966077224167875e-10,
+          "drifted": false
+        },
+        "number_outpatient": {
+          "psi": 1.2264737992780458e-07,
+          "test": "ks",
+          "effect_size": 0.002883489086119684,
+          "p_adjusted": 0.9999999999997076,
+          "drifted": false
+        },
+        "number_emergency": {
+          "psi": 0.005188848247755455,
+          "test": "ks",
+          "effect_size": 0.021691673237924425,
+          "p_adjusted": 0.05132829328437505,
+          "drifted": false
+        },
+        "number_inpatient": {
+          "psi": 0.004011279465203576,
+          "test": "ks",
+          "effect_size": 0.028874395584114754,
+          "p_adjusted": 0.0035783003097759492,
+          "drifted": false
+        },
+        "number_diagnoses": {
+          "psi": 0.07970705605460222,
+          "test": "ks",
+          "effect_size": 0.11651678942335109,
+          "p_adjusted": 6.119025854064302e-54,
+          "drifted": true
+        },
+        "age": {
+          "psi": 1.8643991425481374,
+          "test": "chi2",
+          "effect_size": 0.5199305169202892,
+          "p_adjusted": 0.0,
+          "drifted": true
+        },
+        "admission_type_id": {
+          "psi": 1.7239300096282986,
+          "test": "chi2",
+          "effect_size": 0.44943412915457276,
+          "p_adjusted": 0.0,
+          "drifted": true
+        },
+        "admission_source_id": {
+          "psi": 0.7756288459436198,
+          "test": "chi2",
+          "effect_size": 0.3326831971545056,
+          "p_adjusted": 0.0,
+          "drifted": true
+        },
+        "discharge_disposition_id": {
+          "psi": 0.1333586309730686,
+          "test": "chi2",
+          "effect_size": 0.15696724661510328,
+          "p_adjusted": 2.7628141717616045e-130,
+          "drifted": true
+        },
+        "A1Cresult": {
+          "psi": 0.009545305672959215,
+          "test": "chi2",
+          "effect_size": 0.0218415180443937,
+          "p_adjusted": 2.84020622579382e-08,
+          "drifted": false
+        },
+        "max_glu_serum": {
+          "psi": 0.023318839129960568,
+          "test": "chi2",
+          "effect_size": 0.02799269499857386,
+          "p_adjusted": 7.734975041121599e-16,
+          "drifted": false
+        },
+        "insulin": {
+          "psi": 0.021493911642194174,
+          "test": "chi2",
+          "effect_size": 0.05704808147240912,
+          "p_adjusted": 2.6318206896113253e-18,
+          "drifted": false
+        },
+        "change": {
+          "psi": 0.007530681320390579,
+          "test": "chi2",
+          "effect_size": 0.04308604600439578,
+          "p_adjusted": 2.84020622579382e-08,
+          "drifted": false
+        },
+        "diabetesMed": {
+          "psi": 0.0013530778507279372,
+          "test": "chi2",
+          "effect_size": 0.0156350150160227,
+          "p_adjusted": 0.036713282011915996,
+          "drifted": false
+        }
+      }
+    }
+  }
+}

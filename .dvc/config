@@ -1,0 +1,6 @@
+[core]
+    autostage = true
+    remote = storage
+['remote "storage"']
+    url = s3://carereturn-dvc-groupe1-2026
+    region = eu-west-3

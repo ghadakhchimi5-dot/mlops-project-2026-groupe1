@@ -1,0 +1,53 @@
+# Drift monitoring and model promotion settings (kept apart from the DVC params.yaml).
+# The scenario is a SIMULATION of data drift (inputs only). It says nothing about
+# concept drift, which needs labelled outcomes.
+seed: 42
+
+simulation:
+  batch_size: 5000
+  age_threshold: 70          # "70+" = age band starting at 70 or above
+  emergency_code: 1          # admission_type_id for Emergency
+  # Target shares in each batch, resampled from validation (complete rows).
+  # The control batch is a uniform resample: no shift.
+  batches:
+    - {name: control}
+    - {name: shift_mild, age_share: 0.55, emergency_share: 0.60}
+    - {name: shift_moderate, age_share: 0.70, emergency_share: 0.75}
+    - {name: shift_strong, age_share: 0.85, emergency_share: 0.90}
+    - {name: shift_extreme, age_share: 0.97, emergency_share: 0.98}
+  summary_batch: shift_extreme # batch written to reports/drift_summary.json
+  calibration_replicates: 20   # extra control batches recording the no-shift noise floor
+
+detection:
+  # The 17 variables of SYNOPSIS section 3. Optional model inputs (many nearly
+  # constant medication columns) would dilute the critical_share alert.
+  features:
+    - time_in_hospital
+    - num_lab_procedures
+    - num_procedures
+    - num_medications
+    - number_outpatient
+    - number_emergency
+    - number_inpatient
+    - number_diagnoses
+    - age
+    - admission_type_id
+    - admission_source_id
+    - discharge_disposition_id
+    - A1Cresult
+    - max_glu_serum
+    - insulin
+    - change
+    - diabetesMed
+  psi_alert: 0.20
+  alpha: 0.05                # after Holm correction over all monitored features
+  min_effect: 0.10           # KS D (numeric) or total variation distance (categorical)
+  critical_share: 0.30
+  rare_category_share: 0.01
+  numeric_bins: 10
+
+promotion:
+  min_ap_lift: 1.5           # val AP must be >= lift * val prevalence
+  min_recall_at_k: 0.30      # val recall within the follow-up budget
+  min_test_ap_lift: 1.3      # sanity check on the test split
+  min_ap_gain: 0.0           # val AP must be >= deployed champion AP + gain
